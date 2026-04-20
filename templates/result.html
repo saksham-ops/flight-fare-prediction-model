@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction Result</title>
+    <style>
+        footer a{
+    text-decoration: dashed;
+    color:rgb(235, 124, 124);
+    text-decoration:underline
+}
+
+footer{
+    position:fixed;
+    bottom:0;
+    margin-bottom: 0.1vh;
+    color:cyan;
+    background-color:#153655;
+    width: 100vw;
+    padding: 1vh;
+    text-align: center;
+}
+
+        body {
+            overflow: hidden;
+            background-image: url("https://i.ibb.co/0MxxL9b/Designer-1.jpg");
+            background-repeat: no-repeat;
+            background-size: cover;
+            font-family: 'Arial', sans-serif;
+            backdrop-filter: blur(5px);
+            background-position-x: 10px;
+            /* background: linear-gradient(to right, #e0eafc, #cfdef3); */
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+            padding: 30px;
+            width: 90%;
+            max-width: 500px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 32px;
+            margin-bottom: 20px;
+            color: #0056b3;
+        }
+
+        p {
+            font-size: 18px;
+            margin-bottom: 30px;
+        }
+
+        .a {
+            display: inline-block;
+            background-color: #007bff;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 18px;
+            transition: background-color 0.3s ease;
+        }
+
+        a:hover {
+            background-color: #0056b3;
+        }
+
+        a:active {
+            background-color: #003d80;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+                margin: 10px;
+            }
+
+            h1 {
+                font-size: 28px;
+            }
+
+            p {
+                font-size: 16px;
+            }
+
+            a {
+                font-size: 16px;
+                padding: 10px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Prediction Result</h1>
+        <p>The Predicted Flight Fare is: {{ prediction }}</p>
+        <a class="a" href="{{ url_for('index') }}">Go back</a>
+    </div>
+    <footer >
+        Made by <a href="#">Saksham Pandey</a>
+    🚀</footer>
+</body>
+</html>

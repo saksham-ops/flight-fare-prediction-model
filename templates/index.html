@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bruno+Ace&display=swap" rel="stylesheet">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flight Prediction</title>
+    <style>
+                footer a{
+    text-decoration: dashed;
+    color:rgb(235, 124, 124);
+    text-decoration:underline
+}
+        body {
+            background-image:url("https://i.ibb.co/0MxxL9b/Designer-1.jpg");
+    background-position-y: -20px;
+            background-repeat: no-repeat;
+    background-size: cover;
+    background-attachment: fixed;
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #000;
+    min-height: 100vh;
+    /* overflow: hidden; */
+    animation: fadeIn 1s ease-in-out;
+}
+
+
+footer{
+    position:fixed;
+    bottom:0;
+    margin-bottom: 0.1vh;
+    color:cyan;
+    background-color:#153655;
+    width: 100vw;
+    padding: 1vh;
+    text-align: center;
+}
+
+
+.container {
+    /* background: rgba(255, 255, 255, 0.2); Semi-transparent white */
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    padding: 30px;
+    width: 90%;
+    max-width: 600px;
+    background-color: rgba(255, 255, 255, .15);
+
+    backdrop-filter: blur(5px); /* Glass effect */
+    /* border: 1px solid rgba(255, 255, 255, 0.3); Subtle border */
+    transform: translateY(30px);
+    opacity: 0;
+    animation: slideUp 0.5s forwards ease-in-out;
+    margin:1vh;
+}
+
+h1 {
+    font-family: "Bruno Ace", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+    font-size: 38px;
+    margin-bottom: 20px;
+    color: black;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(-20px);
+    animation: fadeInUp 0.75s forwards ease-in-out;
+}
+
+.form-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    
+}
+
+.form-group {
+    flex: 1 1 calc(50% - 20px);
+    margin-bottom: 20px;
+    opacity: 0;
+    animation: fadeInUp 0.75s forwards ease-in-out;
+    animation-delay: 0.25s;
+}
+
+.form-group label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+    /* color: #fff; */
+    color: #000;
+}
+
+.form-group input, .form-group select {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: 2px solid rgb(155, 155, 155,0.4);
+    box-sizing: border-box;
+    background-color: rgba(255, 255, 255, .15);
+    /* color: #fff; */
+    color: #2a3749;
+    font-size: 16px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    backdrop-filter: blur(5px);
+}
+
+.form-group input:focus, .form-group select:focus {
+    transform: scale(1.05);
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+    outline: none;
+}
+
+.form-group button {
+    background-color: rgba(0, 123, 255, 0.6);
+    color: #344966;
+    font-weight: 400;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 18px;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+    width: 100%;
+    backdrop-filter: blur(5px);
+    box-shadow: 0 4px 10px rgba(0, 123, 255, 0.2);
+}
+
+.form-group input,select,option:hover {
+    background-color: rgba(255, 255, 255, .25);
+    transform: scale(1.05);
+}
+
+.form-group input:active {
+    background-color: rgba(255, 255, 255, .25);
+    
+    transform: scale(0.98);
+}
+
+@media (max-width: 600px) {
+    .container {
+        padding: 20px;
+        margin: 20px;
+    }
+
+    .form-group {
+        flex: 1 1 100%;
+    }
+}
+
+/* Animations */
+@keyframes fadeIn {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+}
+
+@keyframes slideUp {
+    0% { transform: translateY(30px); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes fadeInUp {
+    0% { transform: translateY(20px); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
+}
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 >✈️ Flight Fare Forecast</h1>
+        <form method="POST" action="{{ url_for('index') }}">
+            {{ form.hidden_tag() }}
+            <div class="form-container">
+                <div class="form-group">
+                    {{ form.airline.label }} {{ form.airline() }}
+                </div>
+                <div class="form-group">
+                    {{ form.source.label }} {{ form.source() }}
+                </div>
+                <div class="form-group">
+                    {{ form.destination.label }} {{ form.destination() }}
+                </div>
+                <div class="form-group">
+                    {{ form.total_stops.label }} {{ form.total_stops() }}
+                </div>
+                <div class="form-group">
+                    {{ form.additional_info.label }} {{ form.additional_info() }}
+                </div>
+                <div class="form-group">
+                    {{ form.date_of_journey.label }} {{ form.date_of_journey() }}
+                </div>
+                <div class="form-group">
+                    {{ form.dep_time.label }} {{ form.dep_time() }}
+                </div>
+                <div class="form-group">
+                    {{ form.arrival_date.label }} {{ form.arrival_date() }}
+                </div>
+                <div class="form-group">
+                    {{ form.time_of_arrival.label }} {{ form.time_of_arrival() }}
+                </div>
+            </div>
+                <div class="form-group">
+                    {{ form.submit() }}
+                </div>
+        </form>
+    </div>
+    <footer>
+        Made by <a href="#">Saksham Pandey</a>
+    🚀</footer>
+</body>
+</html>
